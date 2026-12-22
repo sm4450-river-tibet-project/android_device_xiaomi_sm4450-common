@@ -149,7 +149,7 @@ USE_REWRAPPER := false
 # emit, so each copy fails and the Image target dies. With mixed mode off all
 # modules land in vendor_dlkm, which is what this device uses; the GKI
 # system_dlkm image is produced by Kleaf itself.
-TARGET_KERNEL_MIXED_MODE := false
+TARGET_KERNEL_MIXED_MODE := true
 
 # ------------------------------------------------------------- Partitions
 # DERIVED (BoardConfig.mk:116-125)
