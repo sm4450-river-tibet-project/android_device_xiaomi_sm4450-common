@@ -43,28 +43,19 @@ TARGET_BOARD_INFO_FILE := $(DEVICE_PATH)/board-info.txt
 # -------------------------------------------------------------------- Kernel
 # AUTHORED — this project targets Linux 6.12 (CLO kernel.lnx.6.12.r70-rel).
 # CLO's parrot66.mk pins 5.15; that is deliberately not carried over.
-TARGET_KERNEL_SOURCE := kernel/xiaomi/sm4450
+#
+# LineageOS 24 kernel-platform (Kleaf) flow: kernel.mk runs
+# ./tools/bazel ... run //$(KERNEL_SRC):$(TARGET_KERNEL_PLATFORM_TARGET)_dist
+# inside kernel/platform/kernel-6.12/ (manifest snippet kernel-6.12.xml).
+# The CLO tree hardcodes //soc-repo: labels, so it is mounted as soc-repo/.
+TARGET_KERNEL_PLATFORM_TARGET := ravelin_perf
+TARGET_KERNEL_SOURCE := soc-repo
 TARGET_KERNEL_VERSION := 6.12
-TARGET_KERNEL_ARCH := arm64
-TARGET_KERNEL_HEADER_ARCH := arm64
-TARGET_KERNEL_CONFIG := vendor/sky_perf.config
-TARGET_KERNEL_CLANG_COMPILE := true
-TARGET_KERNEL_APPEND_DTB := false
-TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-android-
-
-# DERIVED (BoardConfig.mk:165-168)
+TARGET_KERNEL_UNSAFE_DDK_HEADERS := true
+TARGET_KERNEL_BAZEL_FLAGS := --//build/kernel/kleaf:user_ddk_unsafe_headers=//soc-repo:unsafe_headers_qcom_group
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_USES_UNCOMPRESSED_KERNEL := false
-
-# Out-of-tree vendor modules.
-# AUTHORED — path granularity per LineageOS charter (vendor-module-porting.md).
-TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sm4450-modules
-# VERIFY — populate from the CLO modules list once the module tree is imported.
-TARGET_KERNEL_EXT_MODULES :=
-
-# DERIVED (parrot66.mk TARGET_KERNEL_DLKM_DISABLE := true)
-TARGET_KERNEL_DLKM_DISABLE := true
 
 # DERIVED (BoardConfig.mk:181-183)
 TARGET_COMPILE_WITH_MSM_KERNEL := false
@@ -73,6 +64,7 @@ TARGET_COMPILE_WITH_MSM_KERNEL := false
 # DERIVED (BoardConfig.mk:160-163, 186-192)
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 4096
+BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_TAGS_OFFSET := 0x01E00000
 BOARD_RAMDISK_OFFSET := 0x02000000
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
