@@ -1,0 +1,19 @@
+<!--
+    Device HAL manifest.
+
+    Deliberately minimal. The stock Android-12 vendor manifest declares 68 HALs,
+    every one non-optional, which forces a framework-matrix entry for all of
+    them; Android 17's FCM 7/8 lists none of the QTI/vendor ones. Coverage for
+    those comes from the QCOM-CAF matrices declared in BoardConfigCommon.mk,
+    matching the reference sm4450-common wiring.
+-->
+<manifest version="1.0" type="device" target-level="7">
+    <hal format="aidl">
+        <name>android.hardware.gatekeeper</name>
+        <version>1</version>
+        <interface>
+            <name>IGatekeeper</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</manifest>
