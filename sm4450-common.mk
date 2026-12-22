@@ -8,36 +8,37 @@
 DEVICE_PATH := device/xiaomi/sm4450-common
 
 # ------------------------------------------------------------- API level
-# AUTHORED — overrides the platform default.
-# parrot66.mk says SHIPPING_API_LEVEL := 35 (API 35 = Android 15), the level
-# Qualcomm refreshed the tree for. This project targets Android 17 on
-# lineage-24.0, so the product declares API 37 / Android 17.
-#
-# Note this variable maps to ro.product.first_api_level, which AOSP documents
-# as frozen at launch. Declaring 37 is a deliberate project decision for a
-# device that shipped on Android 13 (API 33); revisit if GRF/VNDK checks
-# complain, and prefer BOARD_SHIPPING_API_LEVEL for the vendor-freeze value.
-PRODUCT_SHIPPING_API_LEVEL := 37
-
-# The vendor/board side is a separate variable and keeps Qualcomm's value.
-# parrot66.mk's 35 is the chipset's vendor-freeze level (Android 15), not the
-# device launch API. Both are frozen at their own point in time; a real tree
-# carries two different numbers (cf. LineageOS sm8450-common: PRODUCT 32,
-# BOARD 31).
-BOARD_SHIPPING_API_LEVEL := 35
+# Matches the reference tree for this device (xiaomi-ravelin). These two values
+# are NOT the platform version: PRODUCT_SHIPPING_API_LEVEL feeds
+# ro.product.first_api_level (the GRF/vendor-freeze level) and
+# BOARD_SHIPPING_API_LEVEL feeds ro.board.first_api_level.
+# The platform version is Android 17 and comes from the release config
+# (build/release/release_config_map.textproto -> cp2a), not from here.
+PRODUCT_SHIPPING_API_LEVEL := 35
+BOARD_SHIPPING_API_LEVEL := 202404
 
 # --------------------------------------------------------- Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_BUILD_SUPER_PARTITION := true
 
 # DERIVED (parrot66.mk)
-PRODUCT_BUILD_SYSTEM_IMAGE := false
+PRODUCT_BUILD_SYSTEM_IMAGE := true
 PRODUCT_BUILD_SYSTEM_OTHER_IMAGE := false
 PRODUCT_BUILD_SYSTEM_DLKM_IMAGE := true
+# This device has NO init_boot partition: stock rawprogram0.xml names 22
+# partitions and init_boot is not among them, while stock boot.img carries
+# ramdisk_size 1,380,092 with /init, /first_stage_ramdisk and
+# /second_stage_resources inside it. First-stage init lives in boot.img.
+#
+# Load-bearing: board_config.mk:495-503 enables init_boot merely because
+# BOARD_INIT_BOOT_IMAGE_PARTITION_SIZE is defined, and Makefile:1318-1320
+# then omits --ramdisk from boot.img, leaving the kernel with no rootfs.
+PRODUCT_BUILD_INIT_BOOT_IMAGE := false
+
 PRODUCT_BUILD_VENDOR_IMAGE := true
 PRODUCT_BUILD_VENDOR_DLKM_IMAGE := true
-PRODUCT_BUILD_PRODUCT_IMAGE := false
-PRODUCT_BUILD_SYSTEM_EXT_IMAGE := false
+PRODUCT_BUILD_PRODUCT_IMAGE := true
+PRODUCT_BUILD_SYSTEM_EXT_IMAGE := true
 PRODUCT_BUILD_ODM_IMAGE := true
 PRODUCT_BUILD_CACHE_IMAGE := false
 PRODUCT_BUILD_RAMDISK_IMAGE := true
@@ -94,6 +95,29 @@ PRODUCT_PACKAGES += \
     update_engine_sideload
 endif
 
+PRODUCT_PACKAGES += \
+# build/make/core/main.mk auto-includes vendor_manifest.xml for
+# DEVICE_MANIFEST_FILE but has no equivalent for the matrix, so the module has
+# to be listed explicitly. Declaring DEVICE_MATRIX_FILE alone leaves it out of
+# the graph and checkvintf then fails with "Cannot fetch vendor matrix".
+PRODUCT_PACKAGES += \
+    vendor_compatibility_matrix.xml
+
 # --------------------------------------------------------------- Inherits
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
+
+# ---------------------------------------------------------------- first-stage fstab
+# fs_mgr reads the fstab from the ramdisk before it knows anything about UFS,
+# super or logical partitions, so a missing first-stage fstab stops every boot
+# dead: "ReadDefaultFstab(): failed to find device default fstab" followed by
+# "FirstStageMount not available" and a panic on init.
+#
+# Verbatim emulation of both cases confirmed this is the blocker, and that
+# installing the file clears it. Stock ships these in the vendor ramdisk at
+# first_stage_ramdisk/, not in vendor/etc, which is why the vendor blob alone was
+# not enough. Our source files are byte-identical to stock's first-stage copies.
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/sky/proprietary/vendor/etc/fstab.default:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.default \
+    vendor/xiaomi/sky/proprietary/vendor/etc/fstab.emmc:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.emmc \
+    vendor/xiaomi/sky/proprietary/vendor/etc/fstab.default:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
