@@ -42,7 +42,6 @@ PRODUCT_BUILD_ODM_IMAGE := true
 PRODUCT_BUILD_CACHE_IMAGE := false
 PRODUCT_BUILD_RAMDISK_IMAGE := true
 PRODUCT_BUILD_RECOVERY_IMAGE := true
-PRODUCT_BUILD_USERDATA_IMAGE := true
 
 # --------------------------------------------------------------- Page size
 # DERIVED (parrot66.mk) — 16 KB userspace alignment is mandatory
