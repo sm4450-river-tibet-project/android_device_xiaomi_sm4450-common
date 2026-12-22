@@ -79,9 +79,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # ---------------------------------------------------------------- Packages
 PRODUCT_PACKAGES += \
-    qrtr-ns \
-    qrtr-lookup \
-    libqrtr \
     fastbootd
 
 PRODUCT_PACKAGES += \
