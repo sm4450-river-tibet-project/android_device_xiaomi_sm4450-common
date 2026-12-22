@@ -167,11 +167,6 @@ TARGET_NO_RPC := true
 TARGET_INIT_VENDOR_LIB := libinit_msm
 TARGET_PLATFORM_DEVICE_BASE := /devices/soc.0/
 
-# ------------------------------------------------------------ Page size
-# DERIVED (parrot66.mk) — 16 KB userspace alignment is mandatory
-PRODUCT_MAX_PAGE_SIZE_SUPPORTED := 16384
-PRODUCT_NO_BIONIC_PAGE_SIZE_MACRO := true
-
 # ---------------------------------------------------------------- SEPolicy
 # VERIFY — replace with the sky-specific policy once blobs are extracted.
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
