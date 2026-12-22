@@ -1,14 +1,10 @@
 [
   {
+    "type": "kernel",
+    "version": "6.12"
+  },
+  {
     "repository": "android_kernel_xiaomi_sm4450",
-    "target_path": "kernel/xiaomi/sm4450"
-  },
-  {
-    "repository": "android_kernel_xiaomi_sm4450-devicetrees",
-    "target_path": "kernel/xiaomi/sm4450-devicetrees"
-  },
-  {
-    "repository": "android_kernel_xiaomi_sm4450-modules",
-    "target_path": "kernel/xiaomi/sm4450-modules"
+    "target_path": "kernel/platform/kernel-6.12/soc-repo"
   }
 ]
