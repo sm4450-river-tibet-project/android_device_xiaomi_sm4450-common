@@ -54,6 +54,10 @@ TARGET_KERNEL_SOURCE := soc-repo
 TARGET_KERNEL_VERSION := 6.12
 TARGET_KERNEL_UNSAFE_DDK_HEADERS := true
 TARGET_KERNEL_BAZEL_FLAGS := --//build/kernel/kleaf:user_ddk_unsafe_headers=//soc-repo:unsafe_headers_qcom_group
+
+# AUTHORED — vendor_dlkm load list. Mirrors the kernel dist's
+# vendor_dlkm.modules.load (modules.list.msm.ravelin, 232 modules).
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/configs/modules/modules.load))
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_USES_UNCOMPRESSED_KERNEL := false
