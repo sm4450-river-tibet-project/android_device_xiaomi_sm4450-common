@@ -44,6 +44,11 @@ PRODUCT_BUILD_RAMDISK_IMAGE := true
 PRODUCT_BUILD_RECOVERY_IMAGE := true
 PRODUCT_BUILD_USERDATA_IMAGE := true
 
+# --------------------------------------------------------------- Page size
+# DERIVED (parrot66.mk) — 16 KB userspace alignment is mandatory
+PRODUCT_MAX_PAGE_SIZE_SUPPORTED := 16384
+PRODUCT_NO_BIONIC_PAGE_SIZE_MACRO := true
+
 # ------------------------------------------------------------ Virtual A/B
 # DERIVED (parrot66.mk)
 PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := lz4
