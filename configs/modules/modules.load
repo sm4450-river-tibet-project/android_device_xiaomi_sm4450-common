@@ -230,3 +230,5 @@ qrtr-mhi.ko
 qrtr-smd.ko
 cfg80211.ko
 snd-usb-audio-qmi.ko
+msm_kgsl.ko
+msm_drm.ko
