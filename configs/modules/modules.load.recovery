@@ -86,3 +86,5 @@ mem_buf_msgq.ko
 msm_gpi.ko
 qcom_ice.ko
 mdt_loader.ko
+phy-msm-ssusb-qmp.ko
+dwc3-msm.ko
