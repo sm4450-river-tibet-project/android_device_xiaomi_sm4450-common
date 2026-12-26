@@ -112,3 +112,6 @@ qcom_va_minidump.ko
 qmi_helpers.ko
 qti_pmic_glink.ko
 rproc_qcom_common.ko
+pm8941-pwrkey.ko
+qcom-pon.ko
+reboot-mode.ko
