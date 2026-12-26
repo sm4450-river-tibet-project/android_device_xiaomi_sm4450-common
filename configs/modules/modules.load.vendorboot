@@ -115,3 +115,4 @@ rproc_qcom_common.ko
 pm8941-pwrkey.ko
 qcom-pon.ko
 reboot-mode.ko
+qti_battery_charger.ko
