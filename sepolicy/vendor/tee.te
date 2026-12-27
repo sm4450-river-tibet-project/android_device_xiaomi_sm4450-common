@@ -1,0 +1,10 @@
+# Allow TEE (qseecomd / DrmLibFs) to store fingerprint templates in vendor_de
+allow tee {
+    fingerprint_vendor_data_file
+    vendor_fingerprint_data_file
+}:dir create_dir_perms;
+
+allow tee {
+    fingerprint_vendor_data_file
+    vendor_fingerprint_data_file
+}:file create_file_perms;
