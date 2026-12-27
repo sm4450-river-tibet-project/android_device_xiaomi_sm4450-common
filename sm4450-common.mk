@@ -118,6 +118,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 # first_stage_ramdisk/, not in vendor/etc, which is why the vendor blob alone was
 # not enough. Our source files are byte-identical to stock's first-stage copies.
 PRODUCT_COPY_FILES += \
+    device/xiaomi/sm4450-common/init/init.sky.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.sky.rc \
     vendor/xiaomi/sky/proprietary/vendor/etc/fstab.default:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.default \
     vendor/xiaomi/sky/proprietary/vendor/etc/fstab.emmc:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.emmc \
     device/xiaomi/sm4450-common/init/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
