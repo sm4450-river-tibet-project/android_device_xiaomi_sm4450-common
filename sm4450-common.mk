@@ -87,13 +87,11 @@ PRODUCT_PACKAGES += \
     f2fs_io \
     check_f2fs
 
-ifeq ($(AB_OTA_UPDATER),true)
 PRODUCT_PACKAGES += \
     update_engine \
     update_engine_client \
     update_verifier \
     update_engine_sideload
-endif
 
 PRODUCT_PACKAGES += \
 # build/make/core/main.mk auto-includes vendor_manifest.xml for
