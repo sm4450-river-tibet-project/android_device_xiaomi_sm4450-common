@@ -1,0 +1,8 @@
+# sky: never panic on an oops; keep going so we can see the fault and still adb
+on early-init
+    write /proc/sys/kernel/panic_on_oops 0
+    write /proc/sys/kernel/panic_on_warn 0
+    write /proc/sys/kernel/panic 0
+
+on boot
+    write /proc/sys/kernel/panic_on_oops 0
