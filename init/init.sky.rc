@@ -8,3 +8,11 @@ on early-init
 
 on boot
     write /proc/sys/kernel/panic_on_oops 0
+
+# sky: bring up adbd as early as possible so we get a shell even on a stuck boot
+on early-boot
+    setprop sys.usb.config adb
+    start adbd
+
+on property:sys.usb.config=adb
+    start adbd
