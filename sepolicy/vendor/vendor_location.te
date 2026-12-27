@@ -1,6 +1,5 @@
 allow vendor_location self:qipcrtr_socket create_socket_perms_no_ioctl;
 
-binder_call(vendor_location, vendor_qccvendor)
 vndbinder_use(vendor_location)
 
 # loc_launcher spawns xtra-daemon
