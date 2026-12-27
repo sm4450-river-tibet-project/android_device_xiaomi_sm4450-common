@@ -1,6 +1,8 @@
 # sky: never panic on an oops; keep going so we can see the fault and still adb
 on early-init
     write /proc/sys/kernel/panic_on_oops 0
+    write /proc/sys/kernel/printk_ratelimit 0
+    write /proc/sys/kernel/printk_ratelimit_burst 1000000
     write /proc/sys/kernel/panic_on_warn 0
     write /proc/sys/kernel/panic 0
 
