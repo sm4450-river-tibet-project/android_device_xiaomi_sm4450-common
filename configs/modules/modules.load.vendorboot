@@ -90,6 +90,8 @@ eud.ko
 phy-msm-snps-hs.ko
 phy-msm-ssusb-qmp.ko
 dwc3-msm.ko
+usb_f_obex.ko
+g_serial.ko
 altmode-glink.ko
 coresight.ko
 drm_display_helper.ko
