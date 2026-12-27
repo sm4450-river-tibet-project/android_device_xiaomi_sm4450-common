@@ -228,6 +228,7 @@ qrtr-gunyah.ko
 qrtr.ko
 qrtr-mhi.ko
 qrtr-smd.ko
+rfkill.ko
 cfg80211.ko
 snd-usb-audio-qmi.ko
 msm_kgsl.ko
