@@ -93,6 +93,10 @@ PRODUCT_PACKAGES += \
     update_verifier \
     update_engine_sideload
 
+# Recovery boot_control HAL (AIDL default) so update_engine_sideload can set slots
+PRODUCT_PACKAGES += \
+    android.hardware.boot-service.default_recovery
+
 PRODUCT_PACKAGES += \
 # build/make/core/main.mk auto-includes vendor_manifest.xml for
 # DEVICE_MANIFEST_FILE but has no equivalent for the matrix, so the module has
