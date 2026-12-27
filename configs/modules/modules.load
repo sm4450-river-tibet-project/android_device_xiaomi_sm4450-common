@@ -199,6 +199,8 @@ ufshcd-crypto-qti.ko
 ufs-qcom.ko
 msm_sharedmem.ko
 dwc3-msm.ko
+usb_f_obex.ko
+g_serial.ko
 f_fs_ipc_log.ko
 usb_f_ccid.ko
 usb_f_cdev.ko
