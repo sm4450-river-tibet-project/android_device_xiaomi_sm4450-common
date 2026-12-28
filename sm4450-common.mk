@@ -97,7 +97,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.default_recovery \
     libion_dmaheap \
-    libdmabufheap_vendor \
     libhardware_vendor \
     libxml2_vendor \
     libandroidicu_vendor \
