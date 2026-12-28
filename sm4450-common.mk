@@ -69,7 +69,9 @@ PRODUCT_VENDOR_PROPERTIES += \
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 
 # TEMP HACK: unencrypted /data test boot without TEE
-PRODUCT_VENDOR_PROPERTIES += \n    ro.crypto.state=unencrypted \n    ro.crypto.type=none
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.crypto.state=unencrypted \
+    ro.crypto.type=none
 
 # ------------------------------------------------------------ Dalvik heap
 # DERIVED (parrot66.mk TARGET_DEFINES_DALVIK_HEAP)
