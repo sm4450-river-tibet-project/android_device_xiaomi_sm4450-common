@@ -1,6 +1,5 @@
 cc_library_shared {
     name: "libion_dmaheap",
-    stem: "libion",
     vendor: true,
     srcs: ["ion_dmaheap.c"],
     shared_libs: ["liblog"],
