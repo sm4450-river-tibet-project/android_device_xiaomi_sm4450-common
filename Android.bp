@@ -10,6 +10,7 @@ cc_prebuilt_library_shared {
 
 
 
+
 cc_prebuilt_library_shared {
     name: "libvndksupport_vendor",
     stem: "libvndksupport",
@@ -19,6 +20,7 @@ cc_prebuilt_library_shared {
     strip: { none: true },
     check_elf_files: false,
 }
+
 
 
 
@@ -34,6 +36,7 @@ cc_prebuilt_library_shared {
 
 
 
+
 cc_prebuilt_library_shared {
     name: "android_hardware_security_secureclock_V1_ndk_platform_vendor",
     stem: "android.hardware.security.secureclock-V1-ndk_platform",
@@ -43,6 +46,7 @@ cc_prebuilt_library_shared {
     strip: { none: true },
     check_elf_files: false,
 }
+
 
 
 
@@ -56,22 +60,3 @@ cc_prebuilt_library_shared {
     check_elf_files: false,
 }
 
-cc_prebuilt_library_shared {
-    name: "libxml2_vendor",
-    stem: "libxml2",
-    vendor: true,
-    compile_multilib: "64",
-    srcs: ["prebuilt/vendor_lib64/libxml2.so"],
-    strip: { none: true },
-    check_elf_files: false,
-}
-
-cc_prebuilt_library_shared {
-    name: "libhardware_vendor",
-    stem: "libhardware",
-    vendor: true,
-    compile_multilib: "64",
-    srcs: ["prebuilt/vendor_lib64/libhardware.so"],
-    strip: { none: true },
-    check_elf_files: false,
-}
