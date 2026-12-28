@@ -98,10 +98,7 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-service.default_recovery \
     libion_dmaheap \
     libandroidicu_vendor \
-    libxml2_vendor \
     libvndksupport_vendor \
-    libdmabufheap_vendor \
-    libhardware_vendor \
     android_hardware_security_keymint_V1_ndk_platform_vendor \
     android_hardware_security_secureclock_V1_ndk_platform_vendor \
     android_hardware_security_sharedsecret_V1_ndk_platform_vendor
