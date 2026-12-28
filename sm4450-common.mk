@@ -97,13 +97,14 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.default_recovery \
     libion_dmaheap \
-    libdmabufheap \
-    android.hardware.security.keymint-V1-ndk \
-    android.hardware.security.secureclock-V1-ndk \
-    android.hardware.security.sharedsecret-V1-ndk \
-    libbinder_ndk \
-    libhardware \
-    libandroidicu_vendor
+    libandroidicu_vendor \
+    libxml2_vendor \
+    libvndksupport_vendor \
+    libdmabufheap_vendor \
+    libhardware_vendor \
+    android_hardware_security_keymint_V1_ndk_platform_vendor \
+    android_hardware_security_secureclock_V1_ndk_platform_vendor \
+    android_hardware_security_sharedsecret_V1_ndk_platform_vendor
 
 PRODUCT_PACKAGES += \
 # build/make/core/main.mk auto-includes vendor_manifest.xml for
