@@ -8,20 +8,3 @@ on early-init
 
 on boot
     write /proc/sys/kernel/panic_on_oops 0
-
-# sky: bring up adbd as early as possible so we get a shell even on a stuck boot
-on post-fs
-    setprop sys.usb.config adb
-    start adbd
-
-on property:sys.usb.config=adb
-    start adbd
-
-# sky: ACM serial function on the USB gadget for console over USB (ttyGS0)
-on post-fs
-    mkdir /config/usb_gadget/g1 0770
-    mkdir /config/usb_gadget/g1/functions 0770
-    mkdir /config/usb_gadget/g1/functions/acm.gs6 0770
-    mkdir /config/usb_gadget/g1/configs 0770
-    mkdir /config/usb_gadget/g1/configs/b.1 0770
-    symlink /config/usb_gadget/g1/functions/acm.gs6 /config/usb_gadget/g1/configs/b.1/f2
