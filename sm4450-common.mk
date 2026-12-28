@@ -101,7 +101,6 @@ PRODUCT_PACKAGES += \
     libhardware.vendor \
     libxml2.vendor \
     libandroidicu_vendor \
-    libvndksupport_vendor \
     android_hardware_security_keymint_V1_ndk_platform_vendor \
     android_hardware_security_secureclock_V1_ndk_platform_vendor \
     android_hardware_security_sharedsecret_V1_ndk_platform_vendor
