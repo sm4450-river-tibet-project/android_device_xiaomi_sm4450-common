@@ -97,6 +97,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.default_recovery \
     libion_dmaheap \
+    libbinder_ndk_vendor \
+    libapexsupport_vendor \
     libdmabufheap \
     android.hardware.security.keymint-V1-ndk \
     android.hardware.security.secureclock-V1-ndk \
@@ -128,8 +130,6 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 # first_stage_ramdisk/, not in vendor/etc, which is why the vendor blob alone was
 # not enough. Our source files are byte-identical to stock's first-stage copies.
 PRODUCT_COPY_FILES += \
-    device/xiaomi/sm4450-common/prebuilt/vendor_lib64/libbinder_ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libbinder_ndk.so \
-    device/xiaomi/sm4450-common/prebuilt/vendor_lib64/libapexsupport.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libapexsupport.so \
     device/xiaomi/sm4450-common/init/init.sky.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.sky.rc \
     vendor/xiaomi/sky/proprietary/vendor/etc/fstab.default:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.default \
     vendor/xiaomi/sky/proprietary/vendor/etc/fstab.emmc:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.emmc \

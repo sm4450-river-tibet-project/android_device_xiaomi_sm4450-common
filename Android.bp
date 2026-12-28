@@ -1,0 +1,19 @@
+cc_prebuilt_library_shared {
+    name: "libbinder_ndk_vendor",
+    stem: "libbinder_ndk",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["prebuilt/vendor_lib64/libbinder_ndk.so"],
+    strip: { none: true },
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libapexsupport_vendor",
+    stem: "libapexsupport",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["prebuilt/vendor_lib64/libapexsupport.so"],
+    strip: { none: true },
+    check_elf_files: false,
+}
