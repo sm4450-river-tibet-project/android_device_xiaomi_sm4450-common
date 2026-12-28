@@ -9,8 +9,3 @@ on early-init
 on boot
     write /proc/sys/kernel/panic_on_oops 0
 
-# sky: qseecom-mod.ko / smcinvoke_mod.ko are prebuilt blob modules not in modules.dep,
-# so insmod them by path before vendor.qseecomd starts
-on post-fs
-    exec u:r:vendor_modprobe:s0 -- /vendor/bin/insmod /vendor_dlkm/lib/modules/qseecom-mod.ko
-    exec u:r:vendor_modprobe:s0 -- /vendor/bin/insmod /vendor_dlkm/lib/modules/smcinvoke_mod.ko

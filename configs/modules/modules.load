@@ -71,8 +71,8 @@ qcom-ipcc.ko
 qcom-i2c-pmic.ko
 qcom-spmi-pmic.ko
 qseecom_proxy.ko
-qseecom-mod.ko
-smcinvoke_mod.ko
+qseecom_dlkm.ko
+smcinvoke_dlkm.ko
 cqhci.ko
 sdhci-msm.ko
 nvmem_qcom-spmi-sdam.ko
