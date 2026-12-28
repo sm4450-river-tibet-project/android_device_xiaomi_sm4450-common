@@ -98,9 +98,9 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-service.default_recovery \
     libion_dmaheap \
     libdmabufheap \
-    android.hardware.security.keymint-V1-ndk_platform \
-    android.hardware.security.secureclock-V1-ndk_platform \
-    android.hardware.security.sharedsecret-V1-ndk_platform \
+    android.hardware.security.keymint-V1-ndk \
+    android.hardware.security.secureclock-V1-ndk \
+    android.hardware.security.sharedsecret-V1-ndk \
     libbinder_ndk \
     libhardware \
     libapexsupport
