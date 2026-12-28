@@ -1,0 +1,10 @@
+cc_library_shared {
+    name: "libion",
+    vendor: true,
+    srcs: ["ion_dmaheap.c"],
+    shared_libs: ["liblog"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

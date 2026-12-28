@@ -95,7 +95,8 @@ PRODUCT_PACKAGES += \
 
 # Recovery boot_control HAL (AIDL default) so update_engine_sideload can set slots
 PRODUCT_PACKAGES += \
-    android.hardware.boot-service.default_recovery
+    android.hardware.boot-service.default_recovery \
+    libion
 
 PRODUCT_PACKAGES += \
 # build/make/core/main.mk auto-includes vendor_manifest.xml for
