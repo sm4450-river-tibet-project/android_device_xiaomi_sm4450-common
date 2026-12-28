@@ -51,3 +51,30 @@ cc_prebuilt_library_shared {
     strip: { none: true },
     check_elf_files: false,
 }
+cc_prebuilt_library_shared {
+    name: "libdmabufheap_vendor",
+    stem: "libdmabufheap",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["prebuilt/vendor_lib64/libdmabufheap.so"],
+    strip: { none: true },
+    check_elf_files: false,
+}
+cc_prebuilt_library_shared {
+    name: "libxml2_vendor",
+    stem: "libxml2",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["prebuilt/vendor_lib64/libxml2.so"],
+    strip: { none: true },
+    check_elf_files: false,
+}
+cc_prebuilt_library_shared {
+    name: "libhardware_vendor",
+    stem: "libhardware",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["prebuilt/vendor_lib64/libhardware.so"],
+    strip: { none: true },
+    check_elf_files: false,
+}
