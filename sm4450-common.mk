@@ -64,7 +64,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_VENDOR_PROPERTIES += \
     ro.mediaserver.64b.enable=true \
     ro.vendor.vm.ssr.enable=false \
-    graphics.gpu.profiler.support=true
+    graphics.gpu.profiler.support=true \
+    sky.qsee.done=0
 
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 

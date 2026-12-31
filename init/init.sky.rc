@@ -9,3 +9,9 @@ on early-init
 on boot
     write /proc/sys/kernel/panic_on_oops 0
 
+
+# sky diagnostics: qseecomd logs via logd (tag QSEECOMD), not stderr/kmsg.
+# When qseecomd exits, dump the relevant logd buffers to kmsg (once).
+on property:init.svc.vendor.qseecomd=stopped && property:sky.qsee.done=0
+    setprop sky.qsee.done 1
+    exec - root root -- /system/bin/sh -c "/system/bin/logcat -d -b all -v brief -s QSEECOMD:V -s KeyMint:V -s keymaster:V -s keystore2:V -s qseecom:V > /dev/kmsg 2>&1"
