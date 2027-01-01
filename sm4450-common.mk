@@ -64,6 +64,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_VENDOR_PROPERTIES += \
     ro.mediaserver.64b.enable=true \
     ro.vendor.vm.ssr.enable=false \
+    ro.hardware.egl=adreno \
+    ro.hardware.vulkan=adreno \
     graphics.gpu.profiler.support=true \
     sky.qsee.done=0
 

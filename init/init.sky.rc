@@ -21,3 +21,9 @@ service sky_snapshot /system/bin/sh -c "sleep 20; mkdir -p /data/sky; while true
 
 on post-fs
     start sky_snapshot
+
+# Force USB adb configfs once APEXes are mounted (adbd lives in com.android.adbd
+# APEX; its rc is only parsed by init after apexd activates).
+on property:apexd.status=activated
+    setprop sys.usb.configfs 1
+    setprop sys.usb.config adb
