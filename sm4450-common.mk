@@ -203,6 +203,35 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.mapperextensions@1.2.vendor \
     vendor.qti.hardware.display.mapperextensions@1.3.vendor
 
+# Round-2 vendor-variant libs (DESL-7): libs still missing from the flashed vendor image
+# after the DESL-4/5 rebuild. 21 soong modules (vendor variant) + 4 vendor-only modules.
+PRODUCT_PACKAGES += \
+    android.hardware.camera.provider@2.6.vendor \
+    android.hardware.drm@1.1.vendor \
+    android.hardware.gnss@1.0.vendor \
+    android.hardware.media.c2@1.0.vendor \
+    android.hardware.secure_element@1.1.vendor \
+    android.hardware.thermal@1.0.vendor \
+    android.hardware.thermal@2.0.vendor \
+    android.hardware.usb.gadget@1.1.vendor \
+    android.hardware.usb@1.1.vendor \
+    android.hidl.allocator@1.0.vendor \
+    android.hidl.memory.block@1.0.vendor \
+    android.system.net.netd@1.1.vendor \
+    com.dsi.ant@1.0.vendor \
+    libcamera2ndk_vendor \
+    libchrome.vendor \
+    libcodec2_hal_common.vendor \
+    libcurl.vendor \
+    libgui_vendor \
+    libwfdaac_vendor \
+    libwifi-hal.vendor \
+    libwpa_client \
+    vendor.display.config@1.0.vendor \
+    vendor.qti.hardware.display.allocator@4.0.vendor \
+    vendor.qti.hardware.display.composer@3.0.vendor \
+    vendor.qti.hardware.perf@2.3.vendor
+
 PRODUCT_PACKAGES += \
 # build/make/core/main.mk auto-includes vendor_manifest.xml for
 # DEVICE_MANIFEST_FILE but has no equivalent for the matrix, so the module has
