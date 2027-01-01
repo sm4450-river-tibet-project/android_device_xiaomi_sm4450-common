@@ -67,6 +67,11 @@ PRODUCT_VENDOR_PROPERTIES += \
     graphics.gpu.profiler.support=true \
     sky.qsee.done=0
 
+
+# TEMP HACK: unencrypted /data test boot without TEE keystore2 dependency
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.crypto.state=unencrypted \
+    ro.crypto.type=none
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 
 
@@ -128,7 +133,6 @@ PRODUCT_PACKAGES += \
 # to be listed explicitly. Declaring DEVICE_MATRIX_FILE alone leaves it out of
 # the graph and checkvintf then fails with "Cannot fetch vendor matrix".
 PRODUCT_PACKAGES += \
-    hwservicemanager \
     vndservicemanager \
     vendor_compatibility_matrix.xml
 
