@@ -125,6 +125,58 @@ PRODUCT_PACKAGES += \
     android_hardware_security_secureclock_V1_ndk_platform_vendor \
     android_hardware_security_sharedsecret_V1_ndk_platform_vendor
 
+# Vendor-variant platform libs needed by the Adreno EGL sub-driver
+# (eglSubDriverAndroid.so) and by the stock/mist vendor binaries. Soong drops
+# the proprietary blobs for these (lenient install-mk collision in
+# generate-blobs.py), so request the vendor variants explicitly.
+PRODUCT_PACKAGES += \
+    vendor.qti.hardware.display.mapper@2.0.vendor \
+    vendor.qti.hardware.display.mapper@3.0.vendor \
+    vendor.qti.hardware.display.mapper@4.0.vendor \
+    vendor.qti.hardware.display.mapperextensions@1.0.vendor \
+    vendor.qti.hardware.display.mapperextensions@1.1.vendor \
+    android.hardware.graphics.mapper@2.0.vendor \
+    android.hardware.graphics.mapper@2.1.vendor \
+    android.hardware.graphics.mapper@3.0.vendor \
+    android.hardware.graphics.mapper@4.0.vendor \
+    android.hardware.graphics.common@1.0.vendor \
+    android.hardware.graphics.common@1.1.vendor \
+    android.hardware.graphics.common@1.2.vendor \
+    libgralloctypes.vendor \
+    android.hardware.biometrics.fingerprint@2.1.vendor \
+    android.hardware.bluetooth@1.0.vendor \
+    android.hardware.camera.provider@2.5.vendor \
+    android.hardware.drm@1.0.vendor \
+    android.hardware.light-V2-ndk.vendor \
+    android.hardware.nfc@1.0.vendor \
+    android.hardware.nfc@1.2.vendor \
+    android.hardware.secure_element@1.0.vendor \
+    android.hardware.usb.gadget@1.0.vendor \
+    android.hardware.usb@1.0.vendor \
+    libaudioroute.vendor \
+    libavservices_minijail.vendor \
+    libcodec2.vendor \
+    libcodec2_vndk.vendor \
+    libhidlmemory.vendor \
+    libhidltransport.vendor \
+    libhwbinder.vendor \
+    libjsoncpp.vendor \
+    libnetutils.vendor \
+    libnl.vendor \
+    libprocessgroup.vendor \
+    libprotobuf-cpp-full-3.9.1-vendorcompat \
+    libprotobuf-cpp-lite-3.9.1-vendorcompat \
+    libqti_vndfwk_detect_vendor \
+    libsqlite.vendor \
+    libssl.vendor \
+    libui.vendor \
+    libutilscallstack.vendor \
+    vendor.qti.hardware.capabilityconfigstore@1.0.vendor \
+    vendor.qti.hardware.perf@2.0.vendor \
+    vendor.qti.hardware.perf@2.2.vendor \
+    vendor.qti.hardware.servicetracker@1.2.vendor \
+    vendor.qti.hardware.systemhelper@1.0.vendor
+
 PRODUCT_PACKAGES += \
 # build/make/core/main.mk auto-includes vendor_manifest.xml for
 # DEVICE_MANIFEST_FILE but has no equivalent for the matrix, so the module has
