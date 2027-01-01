@@ -28,3 +28,7 @@ on post-fs
 # does not exist on kernel 6.12; configfs must be selected early).
 on property:sys.usb.config=* && property:sys.usb.configfs=0
     setprop sys.usb.configfs 1
+
+# Prefer plain adb composition (18d1:4ee7) over the stock diag,adb (05c6:901d)
+on property:sys.usb.config=diag,adb && property:sys.usb.configfs=1
+    setprop sys.usb.config adb
