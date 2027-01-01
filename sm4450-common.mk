@@ -103,6 +103,21 @@ PRODUCT_PACKAGES += \
     libhardware.vendor \
     libxml2.vendor \
     libandroidicu_vendor \
+    libion.vendor \
+    libdrm.vendor \
+    libjson.vendor \
+    libvmmem.vendor \
+    libgatekeeper.vendor \
+    libkeymaster_messages.vendor \
+    android.hardware.common-V2-ndk.vendor \
+    android.hardware.gatekeeper-V1-ndk.vendor \
+    android.hardware.gatekeeper@1.0.vendor \
+    android.hardware.keymaster@4.0.vendor \
+    android.hardware.keymaster@4.1.vendor \
+    android.hardware.security.keymint-V3-ndk.vendor \
+    android.hardware.security.rkp-V3-ndk.vendor \
+    android.hardware.security.secureclock-V1-ndk.vendor \
+    android.hardware.security.sharedsecret-V1-ndk.vendor \
     android_hardware_security_keymint_V1_ndk_platform_vendor \
     android_hardware_security_secureclock_V1_ndk_platform_vendor \
     android_hardware_security_sharedsecret_V1_ndk_platform_vendor
