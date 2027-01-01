@@ -9,9 +9,10 @@ on early-init
 on boot
     write /proc/sys/kernel/panic_on_oops 0
 
-# sky diagnostics: qseecomd logs to logd (tag QSEECOMD), not stderr/kmsg.
-# Periodically copy the relevant logd buffers to /dev/kmsg so the RAM dump has them.
-service sky_logdump /system/bin/sh -c "while true; do /system/bin/logcat -d -b all -v brief -s QSEECOMD:V -s KeyMint:V -s keymaster:V -s keystore2:V -s qseecom:V > /dev/kmsg 2>&1; sleep 15; done"
+# sky diagnostics: snapshot system state to /data instead of /dev/kmsg
+# (dumping logcat to kmsg every 15s flooded the kernel ring buffer and
+# overwrote the init SKYP markers).
+service sky_snapshot /system/bin/sh -c "sleep 20; mkdir -p /data/sky; while true; do echo sky:snapshot > /dev/kmsg; { echo ==== uptime; cat /proc/uptime; echo ==== getprop; getprop; echo ==== ps; ps -A; echo ==== mounts; cat /proc/mounts; echo ==== logcat; /system/bin/logcat -d -b all -v brief; echo ==== dmesg; /system/bin/dmesg; } > /data/sky/state.txt 2>&1; sleep 20; done"
     class core
     user root
     group root
@@ -19,4 +20,4 @@ service sky_logdump /system/bin/sh -c "while true; do /system/bin/logcat -d -b a
     disabled
 
 on post-fs
-    start sky_logdump
+    start sky_snapshot
