@@ -20,10 +20,11 @@ service sky_snapshot /system/bin/sh -c "sleep 20; mkdir -p /data/sky; while true
     disabled
 
 on post-fs
+    setprop sys.usb.configfs 1
     start sky_snapshot
 
-# Force USB adb configfs once APEXes are mounted (adbd lives in com.android.adbd
-# APEX; its rc is only parsed by init after apexd activates).
-on property:apexd.status=activated
+# Force USB configfs (ro.boot.usbconfigfs / vendor.usb.use_gadget_hal are not
+# set in our props, so init falls back to the legacy android_usb path that
+# does not exist on kernel 6.12; configfs must be selected early).
+on property:sys.usb.config=* && property:sys.usb.configfs=0
     setprop sys.usb.configfs 1
-    setprop sys.usb.config adb
