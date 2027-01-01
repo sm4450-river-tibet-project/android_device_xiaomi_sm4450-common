@@ -68,10 +68,6 @@ PRODUCT_VENDOR_PROPERTIES += \
     sky.qsee.done=0
 
 
-# TEMP HACK: unencrypted /data test boot without TEE keystore2 dependency
-PRODUCT_VENDOR_PROPERTIES += \
-    ro.crypto.state=unencrypted \
-    ro.crypto.type=none
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 
 
