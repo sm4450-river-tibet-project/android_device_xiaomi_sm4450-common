@@ -176,11 +176,13 @@ BOARD_FLASH_BLOCK_SIZE := 262144 # BOARD_KERNEL_PAGESIZE * 64
 # DERIVED (BoardConfig.mk:44-52, 57-59) — A/B with Virtual A/B
 BOARD_SUPER_PARTITION_SIZE := 6979321856
 BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
-# Sized to the measured partition payload (1,145,737,216 B) plus
-# headroom. check_partition_sizes.py:269 requires the group to be
-# strictly less than BOARD_SUPER_PARTITION_SIZE / num_slots
-# (6979321856 / 2 = 3489660928); the old value was super - 4MiB.
-BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 3221225472
+# Sized to fit the full-dexpreopt payload (3,354,484,736 B across odm,
+# product, system, system_dlkm, system_ext, vendor, vendor_dlkm) with
+# ~125 MiB headroom. check_partition_sizes.py:269 requires the group to
+# be strictly less than BOARD_SUPER_PARTITION_SIZE / num_slots
+# (6979321856 / 2 = 3489660928); this is that limit minus 4 MiB, leaving
+# room for the super metadata.
+BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 3485466624
 BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := odm product system system_ext system_dlkm vendor vendor_dlkm
 
 BOARD_USES_METADATA_PARTITION := true
