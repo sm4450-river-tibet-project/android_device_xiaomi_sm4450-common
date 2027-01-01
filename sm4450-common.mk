@@ -177,6 +177,32 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.servicetracker@1.2.vendor \
     vendor.qti.hardware.systemhelper@1.0.vendor
 
+# Vendor-variant platform libs the mist4 (Android 17) display stack NEEDs.
+# The mist composer/allocator/gralloc closure resolves into soong vendor rules
+# that the product does not install today.
+PRODUCT_PACKAGES += \
+    android.frameworks.sensorservice@1.0.vendor \
+    android.hardware.graphics.allocator-V2-ndk.vendor \
+    android.hardware.graphics.allocator@2.0.vendor \
+    android.hardware.graphics.allocator@3.0.vendor \
+    android.hardware.graphics.allocator@4.0.vendor \
+    android.hardware.graphics.bufferqueue@1.0.vendor \
+    android.hardware.graphics.bufferqueue@2.0.vendor \
+    android.hardware.graphics.common-V5-ndk.vendor \
+    android.hardware.graphics.composer3-V3-ndk.vendor \
+    android.hardware.media@1.0.vendor \
+    android.hardware.sensors@1.0.vendor \
+    android.hidl.token@1.0-utils.vendor \
+    android.hidl.token@1.0.vendor \
+    libfmq.vendor \
+    libgui.vendor \
+    liblzma.vendor \
+    libunwindstack.vendor \
+    vendor.display.config@2.0.vendor \
+    vendor.qti.hardware.display.allocator@3.0.vendor \
+    vendor.qti.hardware.display.mapperextensions@1.2.vendor \
+    vendor.qti.hardware.display.mapperextensions@1.3.vendor
+
 PRODUCT_PACKAGES += \
 # build/make/core/main.mk auto-includes vendor_manifest.xml for
 # DEVICE_MANIFEST_FILE but has no equivalent for the matrix, so the module has
