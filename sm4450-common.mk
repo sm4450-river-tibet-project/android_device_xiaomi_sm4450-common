@@ -225,7 +225,7 @@ PRODUCT_PACKAGES += \
     libcurl.vendor \
     libgui_vendor \
     libwfdaac_vendor \
-    libwifi-hal.vendor \
+    libwifi-hal \
     libwpa_client \
     vendor.display.config@1.0.vendor \
     vendor.qti.hardware.display.allocator@4.0.vendor \
