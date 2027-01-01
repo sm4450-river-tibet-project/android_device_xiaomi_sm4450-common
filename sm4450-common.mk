@@ -105,8 +105,8 @@ PRODUCT_PACKAGES += \
     libandroidicu_vendor \
     libion.vendor \
     libdrm.vendor \
-    libjson.vendor \
-    libvmmem.vendor \
+    libjson \
+    libvmmem \
     libgatekeeper.vendor \
     libkeymaster_messages.vendor \
     android.hardware.common-V2-ndk.vendor \
