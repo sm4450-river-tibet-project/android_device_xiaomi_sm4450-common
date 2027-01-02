@@ -268,6 +268,16 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.composer@3.0.vendor \
     vendor.qti.hardware.perf@2.3.vendor
 
+# Power HAL (android.hardware.power-service-qti) links the AIDL display config
+# interface directly: NEEDED vendor.qti.hardware.display.config-V12-ndk.so.
+# The module (vendor/qcom/opensource/commonsys-intf/display, aidl_interface
+# vendor.qti.hardware.display.config V12, vendor_available) had no
+# PRODUCT_PACKAGES entry, so Soong built the vendor variant but never installed
+# it to /vendor/lib64 and the HAL failed with CANNOT LINK, stalling
+# PowerManagerService on android.hardware.power.IPower/default.
+PRODUCT_PACKAGES += \
+    vendor.qti.hardware.display.config-V12-ndk.vendor
+
 PRODUCT_PACKAGES += \
 # build/make/core/main.mk auto-includes vendor_manifest.xml for
 # DEVICE_MANIFEST_FILE but has no equivalent for the matrix, so the module has
