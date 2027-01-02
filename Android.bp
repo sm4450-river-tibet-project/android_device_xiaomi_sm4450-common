@@ -55,33 +55,3 @@ cc_prebuilt_library_shared {
     strip: { none: true },
     check_elf_files: false,
 }
-
-// The vendor image is read-only, so fstab mountpoints have to ship as real
-// directories in it. PRODUCT_COPY_FILES cannot be used for /vendor subdirs
-// that are not in Soong's fsgen install-path table (e.g. firmware_mnt) -- it
-// fails with "Path is outside directory: ../firmware_mnt". Install a hidden
-// placeholder through prebuilt_any (which places files at the partition root
-// plus relative_install_path) instead.
-prebuilt_any {
-    name: "firmware_mnt_mountpoint",
-    vendor: true,
-    src: "prebuilt/mountpoint_placeholder",
-    filename: "mountpoint_placeholder",
-    relative_install_path: "firmware_mnt",
-}
-
-prebuilt_any {
-    name: "dsp_mountpoint",
-    vendor: true,
-    src: "prebuilt/mountpoint_placeholder",
-    filename: "mountpoint_placeholder",
-    relative_install_path: "dsp",
-}
-
-prebuilt_any {
-    name: "bt_firmware_mountpoint",
-    vendor: true,
-    src: "prebuilt/mountpoint_placeholder",
-    filename: "mountpoint_placeholder",
-    relative_install_path: "bt_firmware",
-}

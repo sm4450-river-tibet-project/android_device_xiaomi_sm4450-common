@@ -1,4 +1,0 @@
-Mountpoint placeholder. This directory is an fstab mountpoint on the vendor
-partition (firmware_mnt, dsp, bt_firmware); /vendor is a read-only image, so
-the empty directory has to ship in the image or fs_mgr cannot mount the
-partition there. This file is hidden once the partition is mounted.

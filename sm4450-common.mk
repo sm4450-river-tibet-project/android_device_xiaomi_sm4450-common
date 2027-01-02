@@ -326,17 +326,8 @@ PRODUCT_COPY_FILES += \
     device/xiaomi/sm4450-common/init/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
 
 # /vendor/firmware_mnt, /vendor/dsp and /vendor/bt_firmware are fstab.qcom
-# mountpoints. /vendor is a read-only image, so those empty directories have
-# to ship in the image or fs_mgr cannot mount the modem/dsp/bluetooth
-# partitions (adsp.mdt/adsp.b* for ADSP live on the modem one). They are
-# installed by the prebuilt_any placeholder modules in Android.bp; a
-# PRODUCT_COPY_FILES entry into /vendor/firmware_mnt breaks Soong fsgen
-# ("Path is outside directory: ../firmware_mnt", the dest dir is not in its
-# install-path table).
-PRODUCT_PACKAGES += \
-    firmware_mnt_mountpoint \
-    dsp_mountpoint \
-    bt_firmware_mountpoint
+# mountpoints; the placeholder files for them ship from the vendor/xiaomi/sky
+# proprietary tree so the read-only vendor image contains those directories.
 
 # Audio: the mist4 A17 AIDL audio HAL (audiohalservice.qti) links the
 # soundtrigger AIDL ndk libs, whose stock vendor blobs are dropped by
