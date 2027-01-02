@@ -126,6 +126,13 @@ PRODUCT_PACKAGES += \
     android_hardware_security_secureclock_V1_ndk_platform_vendor \
     android_hardware_security_sharedsecret_V1_ndk_platform_vendor
 
+# QTI AIDL health HAL, built from source (vendor/qcom/opensource/healthd-ext).
+# BatteryService probes the AIDL service first (HealthServiceWrapperAidl ->
+# IHealth/default); the stock HIDL health@2.1 blob is dropped as a build
+# collision and HIDL would need hwservicemanager, which this ROM does not ship.
+PRODUCT_PACKAGES += \
+    android.hardware.health-service.qti
+
 # Vendor-variant platform libs needed by the Adreno EGL sub-driver
 # (eglSubDriverAndroid.so) and by the stock/mist vendor binaries. Soong drops
 # the proprietary blobs for these (lenient install-mk collision in
