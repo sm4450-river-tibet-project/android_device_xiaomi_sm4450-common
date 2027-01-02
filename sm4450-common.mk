@@ -325,6 +325,12 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/sky/proprietary/vendor/etc/fstab.emmc:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.emmc \
     device/xiaomi/sm4450-common/init/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
 
+# /vendor/firmware_mnt is a mountpoint in fstab.qcom (modem partition, vfat).
+# /vendor is a read-only erofs image, so the directory has to ship in the image
+# or fs_mgr cannot mount it and adsp.mdt/adsp.b* (ADSP firmware) stay unreachable.
+PRODUCT_COPY_FILES += \
+    device/xiaomi/sm4450-common/prebuilt/firmware_mnt_placeholder:$(TARGET_COPY_OUT_VENDOR)/firmware_mnt/.mountpoint
+
 # Audio: the mist4 A17 AIDL audio HAL (audiohalservice.qti) links the
 # soundtrigger AIDL ndk libs, whose stock vendor blobs are dropped by
 # generate-blobs.py as collisions with the platform AIDL interface modules.

@@ -1,0 +1,3 @@
+Mountpoint placeholder: /vendor/firmware_mnt must exist in the vendor image so
+fs_mgr can mount the modem (vfat) partition there (adsp.mdt/adsp.b* live on it).
+This file is hidden once the partition is mounted.
