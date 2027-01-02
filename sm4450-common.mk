@@ -280,11 +280,21 @@ PRODUCT_PACKAGES += \
 # modules are only exported to Make when that namespace is listed in
 # PRODUCT_SOONG_NAMESPACES; without it PRODUCT_PACKAGES fails with
 # "non-existent modules".
+# Exporting the namespace also exposes every other aidl_interface in it, whose
+# source-built vendor variants install to the same /vendor/lib64 paths as five
+# stock QCOM blobs (color-V1, composer3-V1, config-V7, demura-V1, postproc-V1).
+# Those blobs were dropped from vendor/xiaomi/sky (kati "overriding commands"),
+# so the source-built vendor variants are packaged here instead.
 PRODUCT_SOONG_NAMESPACES += \
     vendor/qcom/opensource/commonsys-intf/display
 
 PRODUCT_PACKAGES += \
-    vendor.qti.hardware.display.config-V12-ndk.vendor
+    vendor.qti.hardware.display.config-V12-ndk.vendor \
+    vendor.qti.hardware.display.color-V1-ndk.vendor \
+    vendor.qti.hardware.display.composer3-V1-ndk.vendor \
+    vendor.qti.hardware.display.config-V7-ndk.vendor \
+    vendor.qti.hardware.display.demura-V1-ndk.vendor \
+    vendor.qti.hardware.display.postproc-V1-ndk.vendor
 
 PRODUCT_PACKAGES += \
 # build/make/core/main.mk auto-includes vendor_manifest.xml for
