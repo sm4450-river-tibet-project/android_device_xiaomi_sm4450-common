@@ -144,6 +144,23 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.power-service-qti
 
+# AOSP AIDL IR HAL (hardware/interfaces/ir/aidl/default). A17 ConsumerIrService
+# throws RuntimeException in its constructor when FEATURE_CONSUMER_IR is
+# advertised (vendor/etc/permissions/android.hardware.consumerir.xml) but no
+# AIDL android.hardware.ir.IConsumerIr/default is declared: the framework calls
+# ServiceManager.waitForDeclaredService() which returns null (the vendor
+# manifest only declares the HIDL ir@1.0 instance), mHasNativeHal stays false
+# and the constructor throws "FEATURE_CONSUMER_IR present, but no IR HAL loaded".
+# This in-tree module installs /vendor/bin/hw/android.hardware.ir-service.example
+# with its rc (service vendor.ir-default) and the android.hardware.ir V1 VINTF
+# fragment, and loads the generic consumerir hw module (consumerir.default,
+# built from hardware/libhardware) so IR keeps working.
+PRODUCT_PACKAGES += \
+    android.hardware.ir-service.example
+
+PRODUCT_PACKAGES += \
+    consumerir.default
+
 # Vendor-variant platform libs needed by the Adreno EGL sub-driver
 # (eglSubDriverAndroid.so) and by the stock/mist vendor binaries. Soong drops
 # the proprietary blobs for these (lenient install-mk collision in
