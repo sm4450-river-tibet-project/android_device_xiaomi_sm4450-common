@@ -324,3 +324,9 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/sky/proprietary/vendor/etc/fstab.default:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.default \
     vendor/xiaomi/sky/proprietary/vendor/etc/fstab.emmc:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.emmc \
     device/xiaomi/sm4450-common/init/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
+
+# Audio: the mist4 A17 AIDL audio HAL (audiohalservice.qti) links the
+# soundtrigger AIDL ndk libs, whose stock vendor blobs are dropped by
+# generate-blobs.py as collisions with the platform AIDL interface modules.
+# Package the source-built vendor variants so /vendor/lib64 has them.
+PRODUCT_PACKAGES +=     android.hardware.soundtrigger3-V1-ndk.vendor     android.media.soundtrigger.types-V1-ndk.vendor
