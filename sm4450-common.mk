@@ -330,3 +330,10 @@ PRODUCT_COPY_FILES += \
 # generate-blobs.py as collisions with the platform AIDL interface modules.
 # Package the source-built vendor variants so /vendor/lib64 has them.
 PRODUCT_PACKAGES +=     android.hardware.soundtrigger3-V1-ndk.vendor     android.media.soundtrigger.types-V1-ndk.vendor
+
+# Audio: the mist4 A17 AIDL audio core HAL (libaudiocorehal.qti.so /
+# libaudiocorehal.default.so) links libaudioserviceexampleimpl.so, which in turn
+# links libtinyalsav2.so. Both come from platform source modules
+# (hardware/interfaces/audio/aidl/default, external/tinyalsa_new) whose vendor
+# install targets shadowed the stock blobs; package them here.
+PRODUCT_PACKAGES +=     libaudioserviceexampleimpl     libtinyalsav2.vendor
