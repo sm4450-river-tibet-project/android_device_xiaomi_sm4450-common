@@ -66,6 +66,7 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.vm.ssr.enable=false \
     ro.hardware.egl=adreno \
     ro.hardware.vulkan=adreno \
+    vendor.gralloc.enable_snapalloc=true \
     graphics.gpu.profiler.support=true \
     sky.qsee.done=0
 
