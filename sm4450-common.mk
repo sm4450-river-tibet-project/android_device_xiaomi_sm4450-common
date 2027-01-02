@@ -133,6 +133,17 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.health-service.qti
 
+# QTI AIDL power HAL, built from source (vendor/qcom/opensource/power, AIDL V7).
+# A17 HintManagerService resolves IPower via ServiceManager.waitForDeclaredService
+# and dereferences SupportInfo.headroom unconditionally: with no VINTF-declared
+# android.hardware.power the lookup returns null and system_server fatals in
+# HintManagerService.<init>. The stock sky blob is an undeclared AIDL V1 stub
+# (too old for the A17 compatibility matrix, min V5) and is dropped from the
+# vendor repo; this module provides /vendor/bin/hw/android.hardware.power-service-qti,
+# its rc (service vendor.power) and the VINTF fragment power.xml (V7).
+PRODUCT_PACKAGES += \
+    android.hardware.power-service-qti
+
 # Vendor-variant platform libs needed by the Adreno EGL sub-driver
 # (eglSubDriverAndroid.so) and by the stock/mist vendor binaries. Soong drops
 # the proprietary blobs for these (lenient install-mk collision in
