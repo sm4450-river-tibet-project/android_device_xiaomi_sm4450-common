@@ -275,6 +275,14 @@ PRODUCT_PACKAGES += \
 # PRODUCT_PACKAGES entry, so Soong built the vendor variant but never installed
 # it to /vendor/lib64 and the HAL failed with CANNOT LINK, stalling
 # PowerManagerService on android.hardware.power.IPower/default.
+# The aidl_interface lives in a non-root Soong namespace
+# (soong_namespace{} in vendor/qcom/opensource/commonsys-intf/display), so its
+# modules are only exported to Make when that namespace is listed in
+# PRODUCT_SOONG_NAMESPACES; without it PRODUCT_PACKAGES fails with
+# "non-existent modules".
+PRODUCT_SOONG_NAMESPACES += \
+    vendor/qcom/opensource/commonsys-intf/display
+
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.config-V12-ndk.vendor
 
