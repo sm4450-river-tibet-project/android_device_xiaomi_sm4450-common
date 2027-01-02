@@ -329,18 +329,30 @@ PRODUCT_COPY_FILES += \
 # soundtrigger AIDL ndk libs, whose stock vendor blobs are dropped by
 # generate-blobs.py as collisions with the platform AIDL interface modules.
 # Package the source-built vendor variants so /vendor/lib64 has them.
-PRODUCT_PACKAGES +=     android.hardware.soundtrigger3-V1-ndk.vendor     android.media.soundtrigger.types-V1-ndk.vendor
+PRODUCT_PACKAGES += \
+    android.hardware.soundtrigger3-V1-ndk.vendor \
+    android.media.soundtrigger.types-V1-ndk.vendor
 
 # Audio: the mist4 A17 AIDL audio core HAL (libaudiocorehal.qti.so /
 # libaudiocorehal.default.so) links libaudioserviceexampleimpl.so, which in turn
 # links libtinyalsav2.so. Both come from platform source modules
 # (hardware/interfaces/audio/aidl/default, external/tinyalsa_new) whose vendor
 # install targets shadowed the stock blobs; package them here.
-PRODUCT_PACKAGES +=     libaudioserviceexampleimpl     libtinyalsav2.vendor
+PRODUCT_PACKAGES += \
+    libaudioserviceexampleimpl \
+    libtinyalsav2.vendor
 
 # Audio: AIDL ndk / util libs NEEDED by the mist4 A17 audio core+effect HAL
 # chain (libaudiocorehal.qti.so, libaudiocorehal.default.so,
 # libaudioeffecthal.qti.so, libsoundtriggerhal.qti.so, libpalipcservice.so).
 # Their stock vendor blobs are dropped by generate-blobs.py collisions with the
 # platform AIDL interface modules, so package the source-built vendor variants.
-PRODUCT_PACKAGES +=     android.hardware.audio.core-V2-ndk.vendor     android.hardware.audio.effect-V2-ndk.vendor     android.hardware.audio.core.sounddose-V1-ndk.vendor     android.media.audio.common.types-V2-ndk.vendor     android.media.audio.common.types-V3-ndk.vendor     qti-audio-types-aidl-V1-ndk.vendor     libmediautils_vendor.vendor     libtinycompress
+PRODUCT_PACKAGES += \
+    android.hardware.audio.core-V2-ndk.vendor \
+    android.hardware.audio.effect-V2-ndk.vendor \
+    android.hardware.audio.core.sounddose-V1-ndk.vendor \
+    android.media.audio.common.types-V2-ndk.vendor \
+    android.media.audio.common.types-V3-ndk.vendor \
+    qti-audio-types-aidl-V1-ndk.vendor \
+    libmediautils_vendor.vendor \
+    libtinycompress
